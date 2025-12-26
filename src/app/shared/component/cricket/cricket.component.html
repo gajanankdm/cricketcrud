@@ -1,0 +1,65 @@
+<div class="container mt-5">
+    <h3 class="text-center">players-Crud</h3>
+    <div class="row">
+        <div class=" col-md-6 offset-3">
+
+            <mat-card class="player">
+
+                <mat-card-content>
+
+                    <div class="form-group">
+                        <label for="title">Player_Name </label>
+                        <input #playername type="text" class="form-control">
+                        <label for="description">Role </label>
+                        <input #playerrole type="text" class="form-control">
+                        <label for="url">player_imd_url </label>
+                        <input #playerimg type="text" class="form-control">
+                        <label for="century">player_centures</label>
+                        <input #century type="text" class="form-control">
+
+                    </div>
+                </mat-card-content>
+
+                <mat-card-actions class="text-center">
+
+                   
+                    <button *ngIf="!iseditmode" (click)="onadd()" mat-raised-button class="btn btn-block"
+                        color="primary">Add player Here</button>
+                    <button  *ngIf="iseditmode" (click)="onupdate()"  mat-raised-button class="btn btn-block" color="primary">Update player</button>
+                </mat-card-actions>
+            </mat-card>
+
+        </div>
+
+    </div>
+
+
+    <div class="row mt-5">
+        <div class="col-md-4 mb-3" *ngFor="let player of cricketersArr">
+
+            <mat-card class="player-card">
+
+                <img mat-card-image [src]="player.img" />
+
+                <mat-card-title class="text-center">
+                    {{ player.name }}
+                </mat-card-title>
+
+                <mat-card-content>
+                    <p><strong>Role:</strong> {{ player.role }}</p>
+                    <p><strong>Centuries:</strong> {{ player.centuries }}</p>
+                </mat-card-content>
+                <div class="d-flex justify-content-between mb-1" >
+                    <button (click)="onedit(player)" mat-mini-fab color="primary">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button (click)="onremove(player.id)" mat-mini-fab color="accent">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </mat-card>
+
+
+        </div>
+    </div>
+</div>
